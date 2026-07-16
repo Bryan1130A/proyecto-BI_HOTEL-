@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<job>
+  <name>jHotel_ETL</name>
+  <description>Job base para ETL hotelero desde MySQL/PostgreSQL hacia Stage/DW</description>
+  <entries/>
+</job>

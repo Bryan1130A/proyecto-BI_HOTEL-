@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>tOperaciones_to_Stage</name>
+    <description>Transformación base para cargar datos operacionales al stage</description>
+  </info>
+  <steps>
+    <step>
+      <name>Table input</name>
+      <type>TableInput</type>
+    </step>
+    <step>
+      <name>Select values</name>
+      <type>SelectValues</type>
+    </step>
+    <step>
+      <name>Table output</name>
+      <type>TableOutput</type>
+    </step>
+  </steps>
+</transformation>

@@ -1,0 +1,60 @@
+services:
+  hotel_mysql:
+    image: mysql:8.4
+    container_name: hotel_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: hotel_gestion
+      MYSQL_USER: hoteluser
+      MYSQL_PASSWORD: hotel123
+    ports:
+      - "3309:3306"
+    volumes:
+      - ../../data/hotel_mysql:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+
+  hotel_postgres:
+    image: postgres:16
+    container_name: hotel_postgres
+    environment:
+      POSTGRES_DB: hotel_operaciones
+      POSTGRES_USER: hoteluser
+      POSTGRES_PASSWORD: hotel123
+    ports:
+      - "5434:5432"
+    volumes:
+      - ../../data/hotel_postgres:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+
+  hotel_stage:
+    image: postgres:16
+    container_name: hotel_stage
+    environment:
+      POSTGRES_DB: datawarehouse
+      POSTGRES_USER: hoteluser
+      POSTGRES_PASSWORD: hotel123
+    ports:
+      - "5452:5432"
+    volumes:
+      - ../../data/hotel_stage:/var/lib/postgresql/data
+      - ./stage-init:/docker-entrypoint-initdb.d:ro
+
+  hotel_adminer:
+    image: adminer:latest
+    container_name: hotel_adminer
+    restart: always
+    ports:
+      - "8092:8080"
+    depends_on:
+      - hotel_mysql
+      - hotel_postgres
+      - hotel_stage
+
+  hotel_adminer_stage:
+    image: adminer:latest
+    container_name: hotel_adminer_stage
+    restart: always
+    ports:
+      - "8093:8080"
+    depends_on:
+      - hotel_stage
