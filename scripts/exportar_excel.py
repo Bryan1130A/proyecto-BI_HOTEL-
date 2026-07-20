@@ -10,19 +10,19 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / 'datos_excel'
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+import os
+
 MYSQL_CONFIG = {
-    'host': 'localhost',
-    'port': 3309,
+    'host': os.getenv('MYSQL_HOST', 'localhost'),
+    'port': int(os.getenv('MYSQL_PORT', 3309)),
     'user': 'root',
     'password': 'root123',
     'database': 'hotel_gestion',
-    'charset': 'utf8mb4',
-    'autocommit': True,
 }
 
 PG_CONFIG = {
-    'host': 'localhost',
-    'port': 5434,
+    'host': os.getenv('PG_HOST', 'localhost'),
+    'port': int(os.getenv('PG_PORT', 5434)),
     'user': 'hoteluser',
     'password': 'hotel123',
     'database': 'hotel_operaciones',

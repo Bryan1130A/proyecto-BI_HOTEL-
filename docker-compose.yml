@@ -58,3 +58,28 @@ services:
       - "8093:8080"
     depends_on:
       - hotel_stage
+
+  python-generator:
+    image: python:3.12-slim
+    container_name: python_generator
+    working_dir: /app
+
+    volumes:
+      - ./:/app
+
+    environment:
+      MYSQL_HOST: hotel_mysql
+      MYSQL_PORT: 3306
+      PG_HOST: hotel_postgres
+      PG_PORT: 5432
+
+    depends_on:
+      - hotel_mysql
+      - hotel_postgres
+
+    command: >
+      sh -c "
+      pip install --no-cache-dir mysql-connector-python psycopg2-binary pandas openpyxl &&
+      python scripts/generar_datos.py &&
+      python scripts/exportar_excel.py
+      "

@@ -1,4 +1,5 @@
 import random
+import os
 from datetime import date, timedelta
 from typing import List, Tuple
 
@@ -6,9 +7,11 @@ import mysql.connector
 import psycopg2
 from psycopg2.extras import execute_values
 
+import os
+
 MYSQL_CONFIG = {
-    'host': 'localhost',
-    'port': 3309,
+    'host': os.getenv('MYSQL_HOST', 'localhost'),
+    'port': int(os.getenv('MYSQL_PORT', 3309)),
     'user': 'root',
     'password': 'root123',
     'database': 'hotel_gestion',
@@ -17,8 +20,8 @@ MYSQL_CONFIG = {
 }
 
 PG_CONFIG = {
-    'host': 'localhost',
-    'port': 5434,
+    'host': os.getenv('PG_HOST', 'localhost'),
+    'port': int(os.getenv('PG_PORT', 5434)),
     'user': 'hoteluser',
     'password': 'hotel123',
     'database': 'hotel_operaciones',
