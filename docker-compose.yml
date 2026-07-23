@@ -79,7 +79,14 @@ services:
 
     command: >
       sh -c "
-      pip install --no-cache-dir mysql-connector-python psycopg2-binary pandas openpyxl &&
+      pip install --no-cache-dir
+      mysql-connector-python
+      psycopg2-binary
+      pandas
+      openpyxl
+      faker &&
+      sleep 15 &&
       python scripts/generar_datos.py &&
+      python scripts/generar_excel.py &&
       python scripts/exportar_excel.py
       "

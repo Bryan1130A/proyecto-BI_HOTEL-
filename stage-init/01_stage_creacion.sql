@@ -1,24 +1,34 @@
-CREATE SCHEMA IF NOT EXISTS stg;
+DROP SCHEMA IF EXISTS stg CASCADE;
+
+CREATE SCHEMA stg;
+
 SET search_path TO stg, public;
 
-CREATE TABLE IF NOT EXISTS stg.stage_reservas (
+-- ===========================
+-- STAGE RESERVAS
+-- ===========================
+CREATE TABLE stg.stage_reservas (
     id_reserva INT,
-    id_hotel INT,
-    hotel VARCHAR(120),
     id_huesped INT,
-    huesped VARCHAR(160),
+    id_hotel INT,
+    fecha_reserva DATE,
     fecha_checkin DATE,
     fecha_checkout DATE,
+    estado VARCHAR(30),
+    adultos INT,
+    menores INT,
+    canal VARCHAR(50),
     total_reserva DECIMAL(12,2),
-    estado VARCHAR(20),
-    anio INT
+    estado_1 VARCHAR(30)
 );
 
-CREATE TABLE IF NOT EXISTS stg.stage_eventos (
+-- ===========================
+-- STAGE EVENTOS
+-- ===========================
+CREATE TABLE stg.stage_eventos (
     id_evento INT,
     id_hotel INT,
-    hotel VARCHAR(120),
-    nombre_evento VARCHAR(120),
+    nombre VARCHAR(120),
     tipo_evento VARCHAR(60),
     fecha_inicio DATE,
     fecha_fin DATE,
@@ -26,12 +36,14 @@ CREATE TABLE IF NOT EXISTS stg.stage_eventos (
     ingreso_estimado DECIMAL(12,2)
 );
 
-CREATE TABLE IF NOT EXISTS stg.stage_encuestas (
+-- ===========================
+-- STAGE ENCUESTAS
+-- ===========================
+CREATE TABLE stg.stage_encuestas (
     id_encuesta INT,
-    id_hotel INT,
-    hotel VARCHAR(120),
     id_huesped INT,
+    id_hotel INT,
+    fecha DATE,
     puntuacion INT,
-    comentario VARCHAR(250),
-    fecha DATE
+    comentario VARCHAR(250)
 );
