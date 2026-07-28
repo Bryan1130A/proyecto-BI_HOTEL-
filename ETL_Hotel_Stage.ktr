@@ -583,23 +583,18 @@
     <fields>
       <field>
         <name>id_hotel</name>
-        <rename/>
       </field>
       <field>
         <name>nombre</name>
-        <rename/>
       </field>
       <field>
         <name>ciudad</name>
-        <rename/>
       </field>
       <field>
         <name>categoria</name>
-        <rename/>
       </field>
       <field>
         <name>activo</name>
-        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
       <meta>
@@ -920,7 +915,7 @@ FROM operaciones.hotel;</sql>
     </remotesteps>
     <GUI>
       <xloc>176</xloc>
-      <yloc>160</yloc>
+      <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

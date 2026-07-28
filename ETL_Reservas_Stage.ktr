@@ -522,6 +522,21 @@
     <accept_field/>
     <accept_stepname/>
     <file>
+      <name/>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
+      <name/>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
+      <name/>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
       <name>${Internal.Entry.Current.Directory}/datos_excel/Operaciones.xlsx</name>
       <filemask/>
       <exclude_filemask/>

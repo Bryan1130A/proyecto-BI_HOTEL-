@@ -1169,6 +1169,7 @@
     </hop>
     <hop>
       <from>ETL_Encuestas_Stage</from>
+<<<<<<< HEAD
       <to>ETL_Hotel_m</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
@@ -1178,6 +1179,8 @@
     </hop>
     <hop>
       <from>ETL_Hotel_m</from>
+=======
+>>>>>>> aed1394154da65ceb99e3b7cf19bee4fb2238952
       <to>ETL_Hotel_Stage</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
@@ -1185,6 +1188,7 @@
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
     </hop>
+<<<<<<< HEAD
     <hop>
       <from>ETL_Mantenimiento_Stage.ktr</from>
       <to>ETL_Evento_Stage</to>
@@ -1194,6 +1198,8 @@
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
     </hop>
+=======
+>>>>>>> aed1394154da65ceb99e3b7cf19bee4fb2238952
   </hops>
   <notepads>
   </notepads>
