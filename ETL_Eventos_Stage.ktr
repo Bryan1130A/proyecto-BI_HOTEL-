@@ -735,35 +735,27 @@
     <fields>
       <field>
         <name>id_evento</name>
-        <rename/>
       </field>
       <field>
         <name>id_hotel</name>
-        <rename/>
       </field>
       <field>
         <name>nombre</name>
-        <rename/>
       </field>
       <field>
         <name>tipo_evento</name>
-        <rename/>
       </field>
       <field>
         <name>fecha_inicio</name>
-        <rename/>
       </field>
       <field>
         <name>fecha_fin</name>
-        <rename/>
       </field>
       <field>
         <name>capacidad</name>
-        <rename/>
       </field>
       <field>
         <name>ingreso_estimado</name>
-        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
       <meta>
@@ -981,7 +973,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Stage_DW</connection>
+    <connection>BI_Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_eventos</table>
     <commit>1000</commit>

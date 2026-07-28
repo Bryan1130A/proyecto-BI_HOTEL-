@@ -429,7 +429,7 @@
     <created_date>2026/07/22 23:07:12.751</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/07/22 23:07:12.751</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -452,7 +452,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>MySQL_Gestion</connection>
+    <connection>BI_Gestion_MySQL</connection>
     <sql>SELECT
     id_meta,
     id_hotel,
@@ -476,8 +476,8 @@ FROM meta_mensual;</sql>
         <origin>Table input</origin>
         <comments>id_meta</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -499,8 +499,8 @@ FROM meta_mensual;</sql>
         <origin>Table input</origin>
         <comments>id_hotel</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -522,8 +522,8 @@ FROM meta_mensual;</sql>
         <origin>Table input</origin>
         <comments>periodo</comments>
         <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -545,8 +545,8 @@ FROM meta_mensual;</sql>
         <origin>Table input</origin>
         <comments>meta_ocupacion</comments>
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -568,8 +568,8 @@ FROM meta_mensual;</sql>
         <origin>Table input</origin>
         <comments>meta_ingresos</comments>
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -608,7 +608,7 @@ FROM meta_mensual;</sql>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Stage_DW</connection>
+    <connection>BI_Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_meta_mensual</table>
     <commit>1000</commit>

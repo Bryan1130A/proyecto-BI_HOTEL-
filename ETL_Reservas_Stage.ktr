@@ -1053,7 +1053,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Stage_DW</connection>
+    <connection>BI_Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_reservas</table>
     <commit>1000</commit>
