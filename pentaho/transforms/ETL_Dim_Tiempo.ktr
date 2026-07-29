@@ -442,12 +442,17 @@
     </hop>
     <hop>
       <from>Calculator</from>
-      <to>Select values</to>
+      <to>Modified JavaScript value</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Select values</from>
-      <to>Insert / update</to>
+      <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Modified JavaScript value</from>
+      <to>Select values</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -562,76 +567,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>272</xloc>
-      <yloc>288</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Insert / update</name>
-    <type>InsertUpdate</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Stage_DW</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>dw</schema>
-      <table>dim_tiempo</table>
-      <key>
-        <name>fecha_reserva</name>
-        <field>fecha</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>fecha</name>
-        <rename>fecha_reserva</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anio</name>
-        <rename>anio</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>mes</name>
-        <rename>mes</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>dia</name>
-        <rename>dia</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>semana</name>
-        <rename>semana</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>trimestre</name>
-        <rename>trimestre</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>352</xloc>
-      <yloc>400</yloc>
+      <xloc>144</xloc>
+      <yloc>272</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -649,21 +586,51 @@
     <fields>
       <field>
         <name>anio</name>
+        <rename/>
       </field>
       <field>
         <name>mes</name>
+        <rename/>
       </field>
       <field>
         <name>semana</name>
+        <rename/>
       </field>
       <field>
         <name>dia</name>
+        <rename/>
       </field>
       <field>
         <name>fecha_reserva</name>
+        <rename/>
       </field>
       <field>
         <name>trimestre</name>
+        <rename/>
+      </field>
+      <field>
+        <name>semestre</name>
+        <rename/>
+      </field>
+      <field>
+        <name>dia_semana</name>
+        <rename/>
+      </field>
+      <field>
+        <name>nombre_dia</name>
+        <rename/>
+      </field>
+      <field>
+        <name>nombre_mes</name>
+        <rename/>
+      </field>
+      <field>
+        <name>fin_semana</name>
+        <rename/>
+      </field>
+      <field>
+        <name>id_tiempo</name>
+        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
       <meta>
@@ -768,6 +735,91 @@
         <currency_symbol/>
         <storage_type/>
       </meta>
+      <meta>
+        <name>semestre</name>
+        <rename>semestre</rename>
+        <type>None</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>dia_semana</name>
+        <rename>dia_semana</rename>
+        <type>None</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>nombre_mes</name>
+        <rename>nombre_mes</rename>
+        <type>None</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>fin_semana</name>
+        <rename>fin_semana</rename>
+        <type>None</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>id_tiempo</name>
+        <rename>id_tiempo</rename>
+        <type>None</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -778,8 +830,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>448</xloc>
-      <yloc>272</yloc>
+      <xloc>480</xloc>
+      <yloc>304</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -794,7 +846,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Stage_DW</connection>
+    <connection>BI_Stage_DW</connection>
     <sql>SELECT DISTINCT fecha_reserva
 FROM stg.stage_reservas;</sql>
     <limit>0</limit>
@@ -805,16 +857,16 @@ FROM stg.stage_reservas;</sql>
     <cached_row_meta_active>N</cached_row_meta_active>
     <row-meta>
       <value-meta>
-        <type>Date</type>
+        <type>Timestamp</type>
         <storagetype>normal</storagetype>
         <name>fecha_reserva</name>
-        <length>-1</length>
+        <length>6</length>
         <precision>-1</precision>
         <origin>Table input</origin>
         <comments>fecha_reserva</comments>
         <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
@@ -839,6 +891,219 @@ FROM stg.stage_reservas;</sql>
     <GUI>
       <xloc>144</xloc>
       <yloc>96</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Modified JavaScript value</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>// Semestre
+if (mes &lt;= 6)
+    semestre = 1;
+else
+    semestre = 2;
+
+// Nombre del día
+var dias = [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+];
+
+nombre_dia = dias[dia_semana - 1];
+
+// Nombre del mes
+var meses = [
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+];
+
+nombre_mes = meses[mes - 1];
+
+// Fin de semana
+fin_semana = (dia_semana == 6 || dia_semana == 7);
+
+// Id tiempo
+id_tiempo = anio * 10000 + mes * 100 + dia;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>semestre</name>
+        <rename>semestre</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>dia_semana</name>
+        <rename>dia_semana</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>nombre_dia</name>
+        <rename>nombre_dia</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>nombre_mes</name>
+        <rename>nombre_mes</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>fin_semana</name>
+        <rename>fin_semana</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>id_tiempo</name>
+        <rename>id_tiempo</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>384</xloc>
+      <yloc>192</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Table output</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>BI_Stage_DW</connection>
+    <schema>dw</schema>
+    <table>dim_tiempo</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>fecha</column_name>
+        <stream_name>fecha_reserva</stream_name>
+      </field>
+      <field>
+        <column_name>anio</column_name>
+        <stream_name>anio</stream_name>
+      </field>
+      <field>
+        <column_name>mes</column_name>
+        <stream_name>mes</stream_name>
+      </field>
+      <field>
+        <column_name>dia</column_name>
+        <stream_name>dia</stream_name>
+      </field>
+      <field>
+        <column_name>semana</column_name>
+        <stream_name>semana</stream_name>
+      </field>
+      <field>
+        <column_name>trimestre</column_name>
+        <stream_name>trimestre</stream_name>
+      </field>
+      <field>
+        <column_name>semestre</column_name>
+        <stream_name>semestre</stream_name>
+      </field>
+      <field>
+        <column_name>dia_semana</column_name>
+        <stream_name>dia_semana</stream_name>
+      </field>
+      <field>
+        <column_name>nombre_dia</column_name>
+        <stream_name>nombre_dia</stream_name>
+      </field>
+      <field>
+        <column_name>nombre_mes</column_name>
+        <stream_name>nombre_mes</stream_name>
+      </field>
+      <field>
+        <column_name>fin_semana</column_name>
+        <stream_name>fin_semana</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>336</xloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
