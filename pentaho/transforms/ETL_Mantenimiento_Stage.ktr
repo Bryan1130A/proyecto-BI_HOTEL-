@@ -467,7 +467,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>${Internal.Entry.Current.Directory}/datos_excel.xlsx</name>
+      <name>C:/Users/Usuario iTC/Downloads/Negocios I/final proyecto/proyecto-BI_HOTEL-/datos_excel.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -586,7 +586,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>BI_Stage_DW</connection>
+    <connection>POSTGRES_DW_STAGE</connection>
     <schema>stg</schema>
     <table>stage_mantenimiento</table>
     <commit>1000</commit>
@@ -635,7 +635,7 @@
     </remotesteps>
     <GUI>
       <xloc>352</xloc>
-      <yloc>112</yloc>
+      <yloc>96</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

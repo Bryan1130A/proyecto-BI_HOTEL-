@@ -516,7 +516,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>BI_Operaciones_PG</connection>
+    <connection>POSTGRES_OPERACIONAL</connection>
     <sql>SELECT
     id_huesped,
     documento,
@@ -744,7 +744,7 @@ FROM operaciones.huesped;</sql>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>BI_Stage_DW</connection>
+    <connection>POSTGRES_DW_STAGE</connection>
     <schema>stg</schema>
     <table>stage_huesped</table>
     <commit>1000</commit>
@@ -805,7 +805,7 @@ FROM operaciones.huesped;</sql>
     </remotesteps>
     <GUI>
       <xloc>368</xloc>
-      <yloc>288</yloc>
+      <yloc>272</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

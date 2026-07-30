@@ -567,7 +567,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>postgres operaciones</connection>
+    <connection>POSTGRES_OPERACIONAL</connection>
     <sql>SELECT
     id_habitacion,
     id_hotel,
@@ -731,8 +731,8 @@ FROM operaciones.habitacion;</sql>
       </output>
     </remotesteps>
     <GUI>
-      <xloc>160</xloc>
-      <yloc>96</yloc>
+      <xloc>144</xloc>
+      <yloc>80</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -747,7 +747,7 @@ FROM operaciones.habitacion;</sql>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>BI_Stage_DW</connection>
+    <connection>POSTGRES_DW_STAGE</connection>
     <schema>stg</schema>
     <table>stage_habitacion</table>
     <commit>1000</commit>

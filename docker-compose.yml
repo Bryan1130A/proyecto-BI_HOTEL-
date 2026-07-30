@@ -2,13 +2,18 @@ services:
   hotel_mysql:
     image: mysql:8.4
     container_name: hotel_mysql
+    command: --default-authentication-plugin=mysql_native_password
+    restart: unless-stopped
+
     environment:
       MYSQL_ROOT_PASSWORD: root123
       MYSQL_DATABASE: hotel_gestion
       MYSQL_USER: hoteluser
       MYSQL_PASSWORD: hotel123
+
     ports:
       - "3309:3306"
+
     volumes:
       - ../../data/hotel_mysql:/var/lib/mysql
       - ./mysql-init:/docker-entrypoint-initdb.d:ro
@@ -16,12 +21,16 @@ services:
   hotel_postgres:
     image: postgres:16
     container_name: hotel_postgres
+    restart: unless-stopped
+
     environment:
       POSTGRES_DB: hotel_operaciones
       POSTGRES_USER: hoteluser
       POSTGRES_PASSWORD: hotel123
+
     ports:
       - "5434:5432"
+
     volumes:
       - ../../data/hotel_postgres:/var/lib/postgresql/data
       - ./postgres-init:/docker-entrypoint-initdb.d:ro
@@ -29,22 +38,44 @@ services:
   hotel_stage:
     image: postgres:16
     container_name: hotel_stage
+    restart: unless-stopped
+
     environment:
       POSTGRES_DB: datawarehouse
       POSTGRES_USER: hoteluser
       POSTGRES_PASSWORD: hotel123
+
     ports:
       - "5452:5432"
+
     volumes:
       - ../../data/hotel_stage:/var/lib/postgresql/data
       - ./stage-init:/docker-entrypoint-initdb.d:ro
+
+  hotel_sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: hotel_sqlserver
+    restart: unless-stopped
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "SqlServer2026!"
+
+    ports:
+      - "1433:1433"
+
+    volumes:
+      - ../../data/hotel_sqlserver:/var/opt/mssql
 
   hotel_adminer:
     image: adminer:latest
     container_name: hotel_adminer
     restart: always
+
     ports:
       - "8092:8080"
+
     depends_on:
       - hotel_mysql
       - hotel_postgres
@@ -54,14 +85,34 @@ services:
     image: adminer:latest
     container_name: hotel_adminer_stage
     restart: always
+
     ports:
       - "8093:8080"
+
     depends_on:
       - hotel_stage
+
+  hotel_cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: hotel_cloudbeaver
+    restart: unless-stopped
+
+    ports:
+      - "8978:8978"
+
+    volumes:
+      - ../../data/cloudbeaver:/opt/cloudbeaver/workspace
+
+    depends_on:
+      - hotel_mysql
+      - hotel_postgres
+      - hotel_stage
+      - hotel_sqlserver
 
   python-generator:
     image: python:3.12-slim
     container_name: python_generator
+
     working_dir: /app
 
     volumes:
@@ -72,21 +123,13 @@ services:
       MYSQL_PORT: 3306
       PG_HOST: hotel_postgres
       PG_PORT: 5432
+      STAGE_HOST: hotel_stage
+      STAGE_PORT: 5432
 
     depends_on:
       - hotel_mysql
       - hotel_postgres
+      - hotel_stage
 
     command: >
-      sh -c "
-      pip install --no-cache-dir
-      mysql-connector-python
-      psycopg2-binary
-      pandas
-      openpyxl
-      faker &&
-      sleep 15 &&
-      python scripts/generar_datos.py &&
-      python scripts/generar_excel.py &&
-      python scripts/exportar_excel.py
-      "
+      sh -c "pip install --no-cache-dir pandas numpy matplotlib scikit-learn sqlalchemy psycopg2-binary mysql-connector-python openpyxl faker && tail -f /dev/null"

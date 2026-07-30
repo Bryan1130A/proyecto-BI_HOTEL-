@@ -6,6 +6,7 @@
     <extended_description/>
     <trans_version/>
     <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
     <directory>/</directory>
     <parameters>
     </parameters>
@@ -466,7 +467,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>${Internal.Entry.Current.Directory}/datos_excel.xlsx</name>
+      <name>C:/Users/Usuario iTC/Downloads/Negocios I/final proyecto/proyecto-BI_HOTEL-/datos_excel.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -570,7 +571,7 @@
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>80</yloc>
+      <yloc>64</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -585,7 +586,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>BI_Stage_DW</connection>
+    <connection>POSTGRES_DW_STAGE</connection>
     <schema>stg</schema>
     <table>stage_proveedores</table>
     <commit>1000</commit>
@@ -633,8 +634,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>352</xloc>
-      <yloc>112</yloc>
+      <xloc>336</xloc>
+      <yloc>80</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
