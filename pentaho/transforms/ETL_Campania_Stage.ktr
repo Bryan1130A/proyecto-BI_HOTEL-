@@ -452,7 +452,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>MYSQL_GESTION</connection>
+    <connection>MySQL_Gestion</connection>
     <sql>SELECT
     id_campania,
     nombre,
@@ -704,7 +704,7 @@ FROM campania;</sql>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>POSTGRES_DW_STAGE</connection>
+    <connection>Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_campania</table>
     <commit>1000</commit>

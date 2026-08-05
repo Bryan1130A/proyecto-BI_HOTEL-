@@ -452,7 +452,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>MYSQL_GESTION</connection>
+    <connection>MySQL_Gestion</connection>
     <sql>SELECT
     id_meta,
     id_hotel,
@@ -608,7 +608,7 @@ FROM meta_mensual;</sql>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>POSTGRES_DW_STAGE</connection>
+    <connection>Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_meta_mensual</table>
     <commit>1000</commit>

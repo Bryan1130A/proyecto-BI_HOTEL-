@@ -586,7 +586,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>POSTGRES_DW_STAGE</connection>
+    <connection>Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_mantenimiento</table>
     <commit>1000</commit>

@@ -19,7 +19,7 @@ services:
 
     volumes:
       - ../../data/hotel_mysql:/var/lib/mysql
-      - ./mysql-init:/docker-entrypoint-initdb.d
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
@@ -42,7 +42,7 @@ services:
 
     volumes:
       - ../../data/hotel_postgres:/var/lib/postgresql/data
-      - ./postgres-init:/docker-entrypoint-initdb.d
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hoteluser"]
@@ -65,7 +65,7 @@ services:
 
     volumes:
       - ../../data/hotel_stage:/var/lib/postgresql/data
-      - ./stage-init:/docker-entrypoint-initdb.d
+      - ./stage-init:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hoteluser"]
@@ -92,26 +92,28 @@ services:
   hotel_adminer:
     image: adminer:latest
     container_name: hotel_adminer
-    restart: always
+    restart: unless-stopped
 
     ports:
       - "8092:8080"
 
     depends_on:
-      - hotel_mysql
-      - hotel_postgres
-      - hotel_stage
+      hotel_mysql:
+        condition: service_healthy
+      hotel_postgres:
+        condition: service_healthy
 
   hotel_adminer_stage:
     image: adminer:latest
     container_name: hotel_adminer_stage
-    restart: always
+    restart: unless-stopped
 
     ports:
       - "8093:8080"
 
     depends_on:
-      - hotel_stage
+      hotel_stage:
+        condition: service_healthy
 
   hotel_cloudbeaver:
     image: dbeaver/cloudbeaver:latest
@@ -125,10 +127,14 @@ services:
       - ../../data/cloudbeaver:/opt/cloudbeaver/workspace
 
     depends_on:
-      - hotel_mysql
-      - hotel_postgres
-      - hotel_stage
-      - hotel_sqlserver
+      hotel_mysql:
+        condition: service_healthy
+      hotel_postgres:
+        condition: service_healthy
+      hotel_stage:
+        condition: service_healthy
+      hotel_sqlserver:
+        condition: service_started
 
   python_generator:
     image: python:3.12-slim
@@ -149,9 +155,12 @@ services:
       STAGE_PORT: 5432
 
     depends_on:
-      - hotel_mysql
-      - hotel_postgres
-      - hotel_stage
+      hotel_mysql:
+        condition: service_healthy
+      hotel_postgres:
+        condition: service_healthy
+      hotel_stage:
+        condition: service_healthy
 
     command: >
       sh -c "

@@ -22,9 +22,10 @@ CREATE TABLE stg.stage_hotel (
 
 CREATE TABLE stg.stage_tipo_habitacion (
     id_tipo_habitacion INT PRIMARY KEY,
-    nombre_tipo VARCHAR(80),
+    nombre VARCHAR(80),
     capacidad INT,
-    precio_base NUMERIC(12,2)
+    tarifa_base NUMERIC(12,2),
+    activo BOOLEAN
 );
 
 -- ============================================
@@ -60,25 +61,40 @@ CREATE TABLE stg.stage_huesped (
 -- ============================================
 
 CREATE TABLE stg.stage_reserva (
-    id_reserva INT PRIMARY KEY,
-    id_huesped INT,
-    id_habitacion INT,
-    fecha_entrada DATE,
-    fecha_salida DATE,
-    estado VARCHAR(30),
-    total NUMERIC(12,2)
+
+    id_reserva        INT PRIMARY KEY,
+    id_huesped        INT,
+    id_hotel          INT,
+
+    fecha_reserva     DATE,
+    fecha_checkin     DATE,
+    fecha_checkout    DATE,
+
+    estado            VARCHAR(50),
+
+    adultos           INT,
+    menores           INT,
+
+    canal             VARCHAR(100),
+
+    total_reserva     NUMERIC(12,2),
+
+    estado_pago       VARCHAR(50)
+
 );
 
 -- ============================================
 -- STAGE FACTURACION
 -- ============================================
 
-CREATE TABLE stg.stage_facturacion (
-    id_factura INT PRIMARY KEY,
-    id_reserva INT,
-    fecha_emision DATE,
-    monto NUMERIC(12,2),
-    estado VARCHAR(50)
+CREATE TABLE stg.stage_factura (
+
+    id_factura      INT PRIMARY KEY,
+    id_reserva      INT,
+    fecha_emision   DATE,
+    monto           NUMERIC(12,2),
+    estado          VARCHAR(50)
+
 );
 
 -- ============================================
@@ -86,29 +102,32 @@ CREATE TABLE stg.stage_facturacion (
 -- ============================================
 
 CREATE TABLE stg.stage_eventos (
-    id_evento INT PRIMARY KEY,
-    id_hotel INT,
-    hotel VARCHAR(120),
-    nombre_evento VARCHAR(120),
-    tipo_evento VARCHAR(60),
-    fecha_inicio DATE,
-    fecha_fin DATE,
-    capacidad INT,
-    ingreso_estimado NUMERIC(12,2)
+
+    id_evento          INT PRIMARY KEY,
+    id_hotel           INT,
+    nombre             VARCHAR(120),
+    tipo_evento        VARCHAR(60),
+    fecha_inicio       DATE,
+    fecha_fin          DATE,
+    capacidad          INT,
+    ingreso_estimado   NUMERIC(12,2)
+
 );
 
 -- ============================================
 -- STAGE ENCUESTAS
 -- ============================================
 
-CREATE TABLE stg.stage_encuestas (
-    id_encuesta INT PRIMARY KEY,
-    id_hotel INT,
-    hotel VARCHAR(120),
-    id_huesped INT,
-    puntuacion INT,
-    comentario VARCHAR(250),
-    fecha DATE
+
+CREATE TABLE dw.fact_encuestas (
+
+    id_encuesta   INT PRIMARY KEY,
+    id_hotel      INT NOT NULL,
+    id_huesped    INT NOT NULL,
+    fecha         DATE,
+    puntuacion    INT,
+    comentario    VARCHAR(250)
+
 );
 
 -- ============================================
@@ -165,9 +184,10 @@ CREATE TABLE stg.stage_mantenimiento (
 
 CREATE TABLE stg.stage_temporada (
     id_temporada INT PRIMARY KEY,
-    nombre_temporada VARCHAR(60),
+    nombre VARCHAR(100),
     fecha_inicio DATE,
-    fecha_fin DATE
+    fecha_fin DATE,
+    factor_ocupacion NUMERIC(10,2)
 );
 
 -- ============================================
@@ -189,9 +209,9 @@ CREATE TABLE stg.stage_presupuesto (
 CREATE TABLE stg.stage_meta_mensual (
     id_meta INT PRIMARY KEY,
     id_hotel INT,
-    anio INT,
-    mes INT,
-    meta NUMERIC(12,2)
+    periodo DATE,
+    meta_ocupacion NUMERIC(12,2),
+    meta_ingresos NUMERIC(12,2)
 );
 
 -- ============================================
@@ -199,11 +219,44 @@ CREATE TABLE stg.stage_meta_mensual (
 -- ============================================
 
 CREATE TABLE stg.stage_campania (
+
     id_campania INT PRIMARY KEY,
-    id_hotel INT,
     nombre VARCHAR(120),
     tipo VARCHAR(80),
-    presupuesto NUMERIC(12,2),
+    id_hotel INT,
     fecha_inicio DATE,
-    fecha_fin DATE
+    fecha_fin DATE,
+    presupuesto NUMERIC(12,2),
+    activo BOOLEAN,
+    canal VARCHAR(100)
+
+);
+
+
+CREATE SCHEMA IF NOT EXISTS auditoria;
+
+CREATE TABLE auditoria.etl_auditoria (
+    id_auditoria SERIAL PRIMARY KEY,
+
+    proceso VARCHAR(100) NOT NULL,
+    transformacion VARCHAR(150),
+
+    tabla_origen VARCHAR(100),
+    tabla_destino VARCHAR(100),
+
+    fecha_inicio TIMESTAMP,
+    fecha_fin TIMESTAMP,
+
+    registros_leidos INTEGER DEFAULT 0,
+    registros_insertados INTEGER DEFAULT 0,
+    registros_actualizados INTEGER DEFAULT 0,
+    registros_rechazados INTEGER DEFAULT 0,
+
+    estado VARCHAR(20),
+
+    mensaje TEXT,
+
+    usuario_ejecucion VARCHAR(50) DEFAULT CURRENT_USER,
+
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

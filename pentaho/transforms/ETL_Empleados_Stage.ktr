@@ -467,7 +467,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>C:/Users/Usuario iTC/Downloads/Negocios I/final proyecto/proyecto-BI_HOTEL-/datos_excel.xlsx</name>
+      <name>C:/Users/leona/OneDrive/Desktop/negocios I/Finall boss/proyecto-BI_HOTEL-/datos_excel.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -586,7 +586,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>POSTGRES_DW_STAGE</connection>
+    <connection>Stage_DW</connection>
     <schema>stg</schema>
     <table>stage_empleados</table>
     <commit>1000</commit>
